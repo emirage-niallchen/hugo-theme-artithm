@@ -36,11 +36,11 @@ jobs:
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: Build example site
         working-directory: hugo-theme-artithm
-        run: '"$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination ../public --gc --minify --panicOnWarning'
+        run: '"$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination "$RUNNER_TEMP/public" --gc --minify --panicOnWarning'
       - name: Check default navigation and optional effects
         working-directory: hugo-theme-artithm
         run: |
-          for page in ../public/index.html ../public/archives/index.html; do
+          for page in "$RUNNER_TEMP/public/index.html" "$RUNNER_TEMP/public/archives/index.html"; do
             grep -q 'data-motion=off' "$page"
             if grep -Eq 'id=loader[ >]|/js/(aos\.js|artithm-click\.)|pace\.min\.js' "$page"; then
               echo "Unexpected navigation effects in $page"
@@ -55,8 +55,8 @@ jobs:
           [params.artithm]
           click_effect = true
           TOML
-          "$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination ../with-effects \
+          "$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination "$RUNNER_TEMP/with-effects" \
             --config "hugo.toml,$RUNNER_TEMP/effects.toml" --minify --panicOnWarning
-          grep -q 'data-motion=on' ../with-effects/index.html
-          grep -q 'id=loader' ../with-effects/index.html
-          grep -q 'artithm-click' ../with-effects/index.html
+          grep -q 'data-motion=on' "$RUNNER_TEMP/with-effects/index.html"
+          grep -q 'id=loader' "$RUNNER_TEMP/with-effects/index.html"
+          grep -q 'artithm-click' "$RUNNER_TEMP/with-effects/index.html"
