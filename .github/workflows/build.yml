@@ -1,4 +1,4 @@
-name: Build example site
+name: Build and publish example site
 
 on:
   push:
@@ -36,7 +36,10 @@ jobs:
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: Build example site
         working-directory: hugo-theme-artithm
-        run: '"$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination "$RUNNER_TEMP/public" --gc --minify --panicOnWarning'
+        run: |
+          "$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination "$RUNNER_TEMP/public" \
+            --baseURL "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" \
+            --gc --minify --panicOnWarning
       - name: Check default navigation and optional effects
         working-directory: hugo-theme-artithm
         run: |
@@ -60,3 +63,30 @@ jobs:
           grep -q 'data-motion=on' "$RUNNER_TEMP/with-effects/index.html"
           grep -q 'id=loader' "$RUNNER_TEMP/with-effects/index.html"
           grep -q 'artithm-click' "$RUNNER_TEMP/with-effects/index.html"
+
+      - name: Upload the tested demo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && matrix.hugo == '0.172.4'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: build
+    if: >-
+      github.repository == 'emirage-niallchen/hugo-theme-artithm' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.repository.has_pages))
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

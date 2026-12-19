@@ -211,9 +211,9 @@ $triangle-badge-icon: {{ $params.triangle_badge.icon }};
 @use "variables" as *;
 
 :root {
-  --footer-icon: url({{ $params.footer.icon.url }});
-  --top-icon: url({{ $params.top.icon.url }});
-  --sponsor-icon: url({{ $params.sponsor.icon.url }});
+  --footer-icon: {{ with $params.footer.icon.url }}url({{ . }}){{ else }}none{{ end }};
+  --top-icon: {{ with $params.top.icon.url }}url({{ . }}){{ else }}none{{ end }};
+  --sponsor-icon: {{ with $params.sponsor.icon.url }}url({{ . }}){{ else }}none{{ end }};
 
   @if $reimu_cursor {
     --cursor-default: url(#{$cursor-default}), auto;
