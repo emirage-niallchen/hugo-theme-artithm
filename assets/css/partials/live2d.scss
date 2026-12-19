@@ -1,3 +1,5 @@
+@use "../settings" as *;
+
 @if $live2d_position == "right" {
   #live2d-plugin {
     right: 0 !important;

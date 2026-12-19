@@ -1,3 +1,5 @@
+@use "../variables" as *;
+
 #page-nav {
   margin: $article-padding + 16px auto;
   background: var(--color-wrap);

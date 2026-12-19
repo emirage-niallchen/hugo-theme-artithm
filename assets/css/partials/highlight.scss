@@ -1,3 +1,5 @@
+@use "../variables" as *;
+
 @mixin code-block {
   background: var(--highlight-background);
   padding: 0 $article-padding 16px;

@@ -12,6 +12,8 @@
   const bubble = pet.querySelector('.artithm-pet-bubble');
   const badge = pet.querySelector('.artithm-pet-name');
   const nicknames = JSON.parse(pet.dataset.nicknames || '[]').filter(value => typeof value === 'string' && value.trim());
+  const ambient = pet.dataset.ambient === 'true';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sounds = ['咪呜', '咪嗷', '唔喵', '呼噜呼噜', '哈——', '咕', '嗷呜——', '哇呜——'];
   const sheet = new Image();
   let ready = false;
@@ -84,8 +86,9 @@
     bubbleTimer = setTimeout(() => { bubble.hidden = true; }, 2000);
   };
   const tick = () => {
+    if (reducedMotion.matches) { render(0, 0); return; }
     const now = performance.now();
-    if (!drag && !action && !walk && now >= nextAmbient && !document.querySelector('dialog[open]')) {
+    if (ambient && !drag && !action && !walk && now >= nextAmbient && !document.querySelector('dialog[open]')) {
       nextAmbient = now + 2500 + Math.random() * 2500;
       rename();
       say();
@@ -125,6 +128,7 @@
     clearInterval(ticker);
     ticker = undefined;
     if (!ready || collapsed || document.hidden) return;
+    if (reducedMotion.matches) { render(0, 0); return; }
     tick();
     ticker = setInterval(tick, 100);
   };
@@ -238,6 +242,9 @@
     nextAmbient = performance.now() + 2500;
     syncTicker();
   });
+  reducedMotion.addEventListener('change', () => {
+    walk = null;action = null;gaze = null;syncTicker();
+  });
   sheet.onload = () => {
     if (sheet.naturalWidth !== 1536 || ![1872, 2288].includes(sheet.naturalHeight)) return;
     for (const image of [sprite, peek]) {
@@ -255,7 +262,7 @@
       }
     } catch {}
     setCollapsed(read(local, 'artithm:pet:collapsed') === '1');
-    if (!collapsed) {
+    if (!collapsed && ambient && !reducedMotion.matches) {
       nextAmbient = performance.now() + 2500;
       say();
     }

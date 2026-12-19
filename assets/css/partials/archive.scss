@@ -1,3 +1,6 @@
+@use "../settings" as *;
+@use "../variables" as *;
+
 .archives-outer-wrap {
   background: var(--color-wrap);
   border-radius: $post-radius;

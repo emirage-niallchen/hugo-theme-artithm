@@ -16,9 +16,11 @@
 <script>
 (function(){
   const items = document.querySelectorAll('.moments-ticker-item');
-  if(items.length <= 1) return;
+  if(items.length <= 1 || document.documentElement.dataset.motion !== 'on') return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let idx = 0;
   setInterval(function(){
+    if(reducedMotion.matches || document.hidden) return;
     // 当前项添加 leaving 类（向上消失）
     items[idx].classList.add('leaving');
     items[idx].classList.remove('active');

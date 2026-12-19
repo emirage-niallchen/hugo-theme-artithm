@@ -1,3 +1,6 @@
+@use "../settings" as *;
+@use "../variables" as *;
+
 :root {
   --color-info-bg: hsl(210, 90%, 96%);
   --color-info-text: hsl(210, 100%, 40%);

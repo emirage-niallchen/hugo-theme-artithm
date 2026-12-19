@@ -90,8 +90,8 @@
       </div>
       <h2 class="post-title">{{ $page.Title }}</h2>
       <article class="post-article">
-        {{- if $page.Params.description -}}
-          {{- $page.Params.description | plainify | truncate 300 -}}
+        {{- if $page.Description -}}
+          {{- $page.Description | plainify | truncate 300 -}}
         {{- else if $page.Summary -}}
           {{- $page.Summary  | plainify | truncate 300 -}}
         {{- else -}}

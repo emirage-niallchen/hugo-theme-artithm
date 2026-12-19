@@ -7,7 +7,7 @@
 {{- $async := .async | default false -}}
 {{- $scss := resources.Get $source -}}
 {{- $scss = $scss | resources.ExecuteAsTemplate $temp $ctx -}}
-{{- $css := $scss | toCSS (dict "targetPath" $target "outputStyle" "expanded") -}}
+{{- $css := $scss | css.Sass (dict "targetPath" $target "outputStyle" "expanded" "transpiler" "dartsass") -}}
 {{- if hugo.IsProduction -}}
   {{- $css = $css | minify | fingerprint -}}
 {{- end -}}

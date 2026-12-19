@@ -1,6 +1,7 @@
 <!doctype html>
 <html
   lang="{{ .Site.Language.Locale }}"
+  data-motion="{{ if .Site.Params.animation.enable }}on{{ else }}off{{ end }}"
   {{ if eq .Site.Params.dark_mode.enable true -}}
     data-theme-mode="true"
   {{ else if eq .Site.Params.dark_mode.enable false -}}

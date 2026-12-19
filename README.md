@@ -22,15 +22,15 @@ Artithm 是从我的个人博客里整理出来的 Hugo 主题。因为认为自
 ## 有些什么
 
 - 浅色、深色模式与响应式布局，支持归档、分类、标签、目录和代码高亮。
-- 淡玫瑰配色、标题聚焦与开门式加载动画，背景图和侧栏背景可单独配置。
-- 首页「瞬间」轮播和独立瞬间页面，用一份 YAML 记录日常。
+- 淡玫瑰配色，背景图和侧栏背景可单独配置。默认不播放加载和入场动画。
+- 首页「瞬间」摘要和独立瞬间页面，用一份 YAML 记录日常。
 - 本地 SVG 联系方式图标，支持主页链接、账号、二维码和复制账号。
 - 桌宠：点击、拖动、换称号、收起；可以关闭。
 - 可选的写信弹窗。默认邮件按钮打开邮件客户端；开启弹窗需要自己接入后端。
 
 ## 先跑起来
 
-需要 **Hugo Extended 0.158.0 或更高版本**，本项目使用 **0.162.1** 验证。纯静态主题无需 npm 或 Node。
+需要 **Hugo 0.158.0 或更高版本**和 [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass)。将 `sass` 可执行文件加入 PATH；不需要 npm 或 Node。
 
 ```bash
 git clone https://github.com/emirage-niallchen/hugo-theme-artithm.git
@@ -89,8 +89,28 @@ banner = '/images/banner.webp'
 [params.artithm]
 background = '/images/background.webp'
 sidebar_background = '/images/sidebar.webp'
+click_effect = false
+```
+
+### 动效
+
+默认关闭全屏加载、入场动画、点击特效和进度条，页面跳转直接显示内容。需要时可分别开启：
+
+```toml
+[params.animation]
+enable = true
+
+[params.preloader]
+enable = true
+
+[params.pace]
+enable = true
+
+[params.artithm]
 click_effect = true
 ```
+
+系统开启「减少动态效果」时，主题会减少动画并跳过加载遮罩。
 
 ### 联系方式
 

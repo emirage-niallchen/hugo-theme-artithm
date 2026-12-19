@@ -1,3 +1,8 @@
+@use "../settings" as *;
+@use "../variables" as *;
+@use "../extend" as *;
+@use "../reset" as *;
+
 .hr-line {
   margin: 12px $article-padding + 16px;
   opacity: 0.3;

@@ -103,8 +103,8 @@
   <div>
     {{- if .Permalink -}}
       {{- $desc := "" -}}
-      {{- if .Params.description -}}
-        {{- $desc = .Params.description | plainify | truncate 300 -}}
+      {{- if .Description -}}
+        {{- $desc = .Description | plainify | truncate 300 -}}
       {{- else if .Summary -}}
         {{- $desc = .Summary  | plainify | truncate 300 -}}
       {{- else -}}

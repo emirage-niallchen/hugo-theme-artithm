@@ -32,7 +32,7 @@ wechat = { account = 'artithm-demo', note = '这里是示例联系方式，请�
 [params.artithm]
 background = 'images/artithm/background.png'
 sidebar_background = 'images/artithm/sidebar.png'
-click_effect = true
+click_effect = false
 
 [params.pet]
 enable = true

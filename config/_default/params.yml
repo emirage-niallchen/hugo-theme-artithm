@@ -303,7 +303,7 @@ algolia_search:
   hits:
     per_page: 10
 preloader:
-  enable: true
+  enable: false
   text:
     zh-CN: 写下所见，留下所想。
     zh-TW: 少女祈禱中...
@@ -313,7 +313,7 @@ preloader:
   icon: null
   rotate: true
 animation:
-  enable: true
+  enable: false
   options:
     header:
       title: slide-up
@@ -458,7 +458,7 @@ live2d_widgets:
   enable: false
   position: left
 pace:
-  enable: true
+  enable: false
 player:
   disable_on_mobile: false
   position: before_sidebar
@@ -542,9 +542,10 @@ contact: {}
 artithm:
   background: images/artithm/background.png
   sidebar_background: images/artithm/sidebar.png
-  click_effect: true
+  click_effect: false
 pet:
   enable: true
+  ambient: false
   name: 桌宠
   nicknames:
   - 桌宠

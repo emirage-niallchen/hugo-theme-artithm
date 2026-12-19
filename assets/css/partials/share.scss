@@ -1,3 +1,6 @@
+@use "../settings" as *;
+@use "../variables" as *;
+
 .share-wrapper {
   display: flex;
   justify-content: center;

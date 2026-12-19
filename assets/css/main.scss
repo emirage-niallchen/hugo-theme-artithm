@@ -65,22 +65,6 @@ $content_max_width: {{ default "1350px" $params.layout.max_width }};
 
 $uppercase_capsule: {{ $params.uppercase_capsule }};
 
-:root {
-  --footer-icon: url({{ $params.footer.icon.url }});
-  --top-icon: url({{ $params.top.icon.url }});
-  --sponsor-icon: url({{ $params.sponsor.icon.url }});
-
-  @if $reimu_cursor {
-    --cursor-default: url(#{$cursor-default}), auto;
-    --cursor-pointer: url(#{$cursor-pointer}), pointer;
-    --cursor-text: url(#{$cursor-text}), text;
-  } @else {
-    --cursor-default: auto;
-    --cursor-pointer: pointer;
-    --cursor-text: text;
-  }
-}
-
 $light-red-0: {{ default "#ff0000" (index $params.internal_theme.light "--red-0") }};
 $light-red-1: {{ default "#ff5252" (index $params.internal_theme.light "--red-1") }};
 $light-red-2: {{ default "#ff7c7c" (index $params.internal_theme.light "--red-2") }};
@@ -143,15 +127,114 @@ $utterances: {{ (cond (and $params.utterances.enable $params.utterances.repo) tr
 $triangle-badge-enable: {{ $params.triangle_badge.enable }};
 $triangle-badge-icon: {{ $params.triangle_badge.icon }};
 
-@import "_reset";
-@import "_variables";
-@import "_animation";
-@import "_extend";
+@use "sass:meta";
+@use "settings" with (
+  $icon_font: $icon_font,
+  $reimu_cursor: $reimu_cursor,
+  $basic-families: $basic-families,
+  $code-families: $code-families,
+  $local-basic-families: $local-basic-families,
+  $local-code-families: $local-code-families,
+  $custom-basic-families: $custom-basic-families,
+  $custom-code-families: $custom-code-families,
+  $footer_icon_mask: $footer_icon_mask,
+  $top_icon_mask: $top_icon_mask,
+  $sponsor_icon_mask: $sponsor_icon_mask,
+  $live2d_position: $live2d_position,
+  $live2d_widgets_position: $live2d_widgets_position,
+  $top_position: $top_position,
+  $show_update_time: $show_update_time,
+  $cursor-default: $cursor-default,
+  $cursor-pointer: $cursor-pointer,
+  $cursor-text: $cursor-text,
+  $social-keys: $social-keys,
+  $share-keys: $share-keys,
+  $content_max_width: $content_max_width,
+  $uppercase_capsule: $uppercase_capsule,
+  $light-red-0: $light-red-0,
+  $light-red-1: $light-red-1,
+  $light-red-2: $light-red-2,
+  $light-red-3: $light-red-3,
+  $light-red-4: $light-red-4,
+  $light-red-5: $light-red-5,
+  $light-red-5-5: $light-red-5-5,
+  $light-red-6: $light-red-6,
+  $light-color-red-6-shadow: $light-color-red-6-shadow,
+  $light-color-red-3-shadow: $light-color-red-3-shadow,
+  $light-highlight-nav: $light-highlight-nav,
+  $light-highlight-scrollbar: $light-highlight-scrollbar,
+  $light-highlight-background: $light-highlight-background,
+  $light-highlight-selection: $light-highlight-selection,
+  $light-highlight-foreground: $light-highlight-foreground,
+  $light-highlight-comment: $light-highlight-comment,
+  $light-highlight-red: $light-highlight-red,
+  $light-highlight-orange: $light-highlight-orange,
+  $light-highlight-yellow: $light-highlight-yellow,
+  $light-highlight-green: $light-highlight-green,
+  $light-highlight-aqua: $light-highlight-aqua,
+  $light-highlight-blue: $light-highlight-blue,
+  $light-highlight-purple: $light-highlight-purple,
+  $light-highlight-deletion: $light-highlight-deletion,
+  $light-highlight-deletion-bg: $light-highlight-deletion-bg,
+  $light-highlight-addition: $light-highlight-addition,
+  $light-highlight-addition-bg: $light-highlight-addition-bg,
+  $dark-red-4: $dark-red-4,
+  $dark-red-5: $dark-red-5,
+  $dark-red-5-5: $dark-red-5-5,
+  $dark-red-6: $dark-red-6,
+  $dark-highlight-nav: $dark-highlight-nav,
+  $dark-highlight-scrollbar: $dark-highlight-scrollbar,
+  $dark-highlight-background: $dark-highlight-background,
+  $dark-highlight-selection: $dark-highlight-selection,
+  $dark-highlight-foreground: $dark-highlight-foreground,
+  $dark-highlight-comment: $dark-highlight-comment,
+  $dark-highlight-red: $dark-highlight-red,
+  $dark-highlight-orange: $dark-highlight-orange,
+  $dark-highlight-yellow: $dark-highlight-yellow,
+  $dark-highlight-green: $dark-highlight-green,
+  $dark-highlight-aqua: $dark-highlight-aqua,
+  $dark-highlight-blue: $dark-highlight-blue,
+  $dark-highlight-purple: $dark-highlight-purple,
+  $dark-highlight-deletion: $dark-highlight-deletion,
+  $dark-highlight-deletion-bg: $dark-highlight-deletion-bg,
+  $dark-highlight-addition: $dark-highlight-addition,
+  $dark-highlight-addition-bg: $dark-highlight-addition-bg,
+  $waline: $waline,
+  $valine: $valine,
+  $gitalk: $gitalk,
+  $giscus: $giscus,
+  $utterances: $utterances,
+  $triangle-badge-enable: $triangle-badge-enable,
+  $triangle-badge-icon: $triangle-badge-icon,
+);
+@use "reset" as *;
+@use "variables" as *;
+
+:root {
+  --footer-icon: url({{ $params.footer.icon.url }});
+  --top-icon: url({{ $params.top.icon.url }});
+  --sponsor-icon: url({{ $params.sponsor.icon.url }});
+
+  @if $reimu_cursor {
+    --cursor-default: url(#{$cursor-default}), auto;
+    --cursor-pointer: url(#{$cursor-pointer}), pointer;
+    --cursor-text: url(#{$cursor-text}), text;
+  } @else {
+    --cursor-default: auto;
+    --cursor-pointer: pointer;
+    --cursor-text: text;
+  }
+}
+
+@include meta.load-css("colors");
+
+@include meta.load-css("animation");
+
 
 {{ if $params.icon_font }}
-  @import "iconfont";
+  @include meta.load-css("iconfont");
 {{ else }}
-  @import "fontawesome";
+  @include meta.load-css("fontawesome");
 {{ end }}
 
 @include global-reset;
@@ -302,55 +385,55 @@ a, .main-nav-icon, .popup-btn-close, button {
   }
 }
 
-@import "partials/header";
-@import "partials/footer";
-@import "partials/archive";
-@import "partials/post";
-@import "partials/pagination";
-@import "partials/article";
-@import "partials/highlight";
-@import "partials/sponsor";
-@import "partials/comment";
-@import "partials/mobile";
-@import "partials/friend";
-@import "partials/card";
-@import "partials/sidebar";
-@import "partials/container";
+@include meta.load-css("partials/header");
+@include meta.load-css("partials/footer");
+@include meta.load-css("partials/archive");
+@include meta.load-css("partials/post");
+@include meta.load-css("partials/pagination");
+@include meta.load-css("partials/article");
+@include meta.load-css("partials/highlight");
+@include meta.load-css("partials/sponsor");
+@include meta.load-css("partials/comment");
+@include meta.load-css("partials/mobile");
+@include meta.load-css("partials/friend");
+@include meta.load-css("partials/card");
+@include meta.load-css("partials/sidebar");
+@include meta.load-css("partials/container");
 
 {{ if $params.top.enable }}
-@import "partials/top";
+@include meta.load-css("partials/top");
 {{ end }}
 
 {{ if $params.algolia_search.enable }}
-@import "partials/search";
+@include meta.load-css("partials/search");
 {{ end }}
 
 {{ if and (reflect.IsSlice $params.widgets) (len $params.widgets) }}
-@import "partials/widget";
+@include meta.load-css("partials/widget");
 {{ end }}
 
 {{ if $params.service_worker.enable }}
-@import "partials/notification";
+@include meta.load-css("partials/notification");
 {{ end }}
 
 {{ if $params.player.aplayer.enable }}
-@import "partials/aplayer";
+@include meta.load-css("partials/aplayer");
 {{ end }}
 
 {{ if $params.live2d.enable }}
-@import "partials/live2d";
+@include meta.load-css("partials/live2d");
 {{ end }}
 
 {{ if $params.live2d_widgets.enable }}
-@import "partials/live2d-widgets";
+@include meta.load-css("partials/live2d-widgets");
 {{ end }}
 
 {{ if $params.home_categories.enable }}
-@import "partials/home-categories";
+@include meta.load-css("partials/home-categories");
 {{ end }}
 
 {{ if reflect.IsSlice $params.share }}
-@import "partials/share";
+@include meta.load-css("partials/share");
 {{ end }}
 
 [data-theme="dark"] {

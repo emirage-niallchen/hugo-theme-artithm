@@ -1,3 +1,7 @@
+@use "../settings" as *;
+@use "../variables" as *;
+@use "../extend" as *;
+
 #comments {
   background: var(--color-wrap);
   padding: $article-padding $article-padding + 16px;

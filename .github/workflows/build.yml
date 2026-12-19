@@ -11,18 +11,52 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        hugo: ['0.158.0', '0.172.4']
     env:
-      HUGO_VERSION: 0.162.1
+      HUGO_VERSION: ${{ matrix.hugo }}
+      DART_SASS_VERSION: 2.2.0
     steps:
       - uses: actions/checkout@v4
         with:
           path: hugo-theme-artithm
-      - name: Install Hugo Extended
+      - name: Install Hugo
         run: |
           curl --fail --location --retry 3 \
-            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
             --output "$RUNNER_TEMP/hugo.tar.gz"
           tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+      - name: Install Dart Sass
+        run: |
+          curl --fail --location --retry 3 \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            --output "$RUNNER_TEMP/sass.tar.gz"
+          tar -xzf "$RUNNER_TEMP/sass.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: Build example site
         working-directory: hugo-theme-artithm
         run: '"$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination ../public --gc --minify --panicOnWarning'
+      - name: Check default navigation and optional effects
+        working-directory: hugo-theme-artithm
+        run: |
+          for page in ../public/index.html ../public/archives/index.html; do
+            grep -q 'data-motion=off' "$page"
+            if grep -Eq 'id=loader[ >]|/js/(aos\.js|artithm-click\.)|pace\.min\.js' "$page"; then
+              echo "Unexpected navigation effects in $page"
+              exit 1
+            fi
+          done
+          cat > "$RUNNER_TEMP/effects.toml" <<'TOML'
+          [params.animation]
+          enable = true
+          [params.preloader]
+          enable = true
+          [params.artithm]
+          click_effect = true
+          TOML
+          "$RUNNER_TEMP/hugo" --source exampleSite --themesDir ../.. --destination ../with-effects \
+            --config "hugo.toml,$RUNNER_TEMP/effects.toml" --minify --panicOnWarning
+          grep -q 'data-motion=on' ../with-effects/index.html
+          grep -q 'id=loader' ../with-effects/index.html
+          grep -q 'artithm-click' ../with-effects/index.html

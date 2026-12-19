@@ -379,3 +379,34 @@ body{
 [data-theme="dark"] #main-nav .main-nav-link{color:#ebc4c4!important;}
 [data-theme="dark"] #main-nav .nav-category .main-nav-link{color:#dba0a0!important;}
 .letter-trigger{text-decoration:none;}
+
+/* Navigation is immediate unless decorative motion is explicitly enabled. */
+html[data-motion="off"],
+html[data-motion="off"] body,
+html[data-motion="off"] #container { scroll-behavior:auto; }
+html[data-motion="off"] .footer-line,
+html[data-motion="off"] .footer-info-sep.rotate { animation:none; }
+html[data-motion="off"] #header-title {
+  animation:none;opacity:1;filter:none;will-change:auto;
+}
+html[data-motion="off"] img.lazyloaded { animation:none !important; }
+html[data-motion="off"] #wrap,
+html[data-motion="off"] #header-nav { transition:none; }
+html[data-motion="off"] #header-nav.header-nav-hidden { top:0; }
+html[data-motion="off"] .main-nav-icon,
+html[data-motion="off"] .main-nav-icon::before,
+html[data-motion="off"] .post-wrapper:hover,
+html[data-motion="off"] .post-wrapper:hover img { transform:none !important; }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-delay:0s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    transition-delay:0s !important;
+    scroll-behavior:auto !important;
+  }
+  #loader { display:none !important; }
+  #header-title { opacity:1;filter:none;transform:none; }
+  .post-wrapper:hover,.post-wrapper:hover img { transform:none !important; }
+}

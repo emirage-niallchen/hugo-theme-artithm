@@ -7,6 +7,7 @@
     {t:'尸体在说话',cn:true}
   ];
   document.addEventListener('click',function(e){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var t=e.target;
     if(t&&t.closest&&t.closest('a,button,input,textarea,select,label,[role=button]'))return;
     var el=document.createElement('span');

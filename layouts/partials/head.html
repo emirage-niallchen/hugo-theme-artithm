@@ -29,7 +29,7 @@
 <title>
   {{ $title | safeHTML }}
 </title>
-<meta name="description" content="{{ .Params.description | default .Site.Params.description | safeHTML }}"/>
+<meta name="description" content="{{ .Description | default .Site.Params.description | safeHTML }}"/>
 <!-- canonical URL -->
 <link rel="canonical" href="{{ .Permalink }}" />
 {{- $keywords := default .Site.Params.keywords .Params.keywords -}}
@@ -90,7 +90,7 @@
   <meta property="og:title" content="{{ $title | safeHTML }}" />
   <meta
     property="og:description"
-    content="{{ .Params.description | default .Site.Params.description | safeHTML }}"
+    content="{{ .Description | default .Site.Params.description | safeHTML }}"
   />
   <meta property="og:url" content="{{ .Permalink }}" />
   <meta

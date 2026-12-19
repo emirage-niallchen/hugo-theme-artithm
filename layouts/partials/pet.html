@@ -5,7 +5,7 @@
 {{- $css := resources.Get "css/pet.css" | minify | fingerprint -}}
 {{- $js := resources.Get "js/pet.js" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-<aside id="artithm-pet" class="artithm-pet" aria-label="桌宠：{{ $name }}" data-spritesheet="{{ $sheet.RelPermalink }}" data-name="{{ $name }}" data-nicknames="{{ $nicknames | jsonify }}" hidden>
+<aside id="artithm-pet" class="artithm-pet" aria-label="桌宠：{{ $name }}" data-ambient="{{ .Site.Params.pet.ambient | default false }}" data-spritesheet="{{ $sheet.RelPermalink }}" data-name="{{ $name }}" data-nicknames="{{ $nicknames | jsonify }}" hidden>
   <div class="artithm-pet-companion">
     <p class="artithm-pet-bubble" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <button class="artithm-pet-hide" type="button" aria-label="收起{{ $name }}">×</button>

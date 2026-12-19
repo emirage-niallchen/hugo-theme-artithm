@@ -22,15 +22,15 @@ The code is based on [Reimu](https://github.com/D-Sketon/hugo-theme-reimu), with
 ## Features
 
 - Light and dark modes, responsive layouts, archives, categories, tags, a table of contents, and syntax highlighting.
-- A soft rose palette, title focus effects, and an opening-door loading animation. Page and sidebar backgrounds can be set separately.
-- A homepage Moments ticker and a separate Moments page, both using a YAML file for short updates.
+- A soft rose palette with separate page and sidebar backgrounds. Loading and entrance animations are off by default.
+- A homepage Moments summary and a separate Moments page, both using a YAML file for short updates.
 - Local SVG contact icons, with profile links, account details, QR codes, and a copy button.
 - An animated desktop pet you can click, drag, rename, hide, or turn off.
 - An optional letter dialog. By default, the email button opens the visitor's mail app; the dialog needs your own backend.
 
 ## Try it out
 
-Requires **Hugo Extended 0.158.0 or later**. Tested with **0.162.1**. No npm or Node.js is needed.
+Requires **Hugo 0.158.0 or later** and [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass). Add the `sass` executable to your PATH. No npm or Node.js is needed.
 
 ```bash
 git clone https://github.com/emirage-niallchen/hugo-theme-artithm.git
@@ -88,8 +88,28 @@ banner = '/images/banner.webp'
 [params.artithm]
 background = '/images/background.webp'
 sidebar_background = '/images/sidebar.webp'
+click_effect = false
+```
+
+### Motion
+
+The full-screen loader, entrance animations, click effects, and progress bar are off by default. Pages open directly. Enable individual effects if you want them:
+
+```toml
+[params.animation]
+enable = true
+
+[params.preloader]
+enable = true
+
+[params.pace]
+enable = true
+
+[params.artithm]
 click_effect = true
 ```
+
+The theme also respects the system’s reduced-motion preference and skips the loading overlay when it is enabled.
 
 ### Contact links
 
