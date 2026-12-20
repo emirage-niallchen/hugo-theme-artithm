@@ -6,7 +6,7 @@ Artithm 是从我的个人博客里整理出来的 Hugo 主题。因为认为自
 
 源代码基于 [Reimu](https://github.com/D-Sketon/hugo-theme-reimu)，部分灵感与布局样式参考了 [Hao](https://github.com/chengzhongxue/halo-theme-hao)。
 
-[我的博客](https://artithm.com/) · [示例配置](exampleSite/hugo.toml) · [联系方式配置](docs/contact-links.md) · [版权](NOTICE.md)
+[在线演示](https://emirage-niallchen.github.io/hugo-theme-artithm/) · [我的博客](https://artithm.com/) · [示例配置](exampleSite/hugo.toml) · [联系方式配置](docs/contact-links.md) · [版权](NOTICE.md)
 
 ![Artithm 桌面预览](https://raw.githubusercontent.com/emirage-niallchen/hugo-theme-artithm/main/images/screenshot.png)
 

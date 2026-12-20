@@ -6,7 +6,7 @@ Artithm is a Hugo theme put together from my personal blog. I think my taste (my
 
 The code is based on [Reimu](https://github.com/D-Sketon/hugo-theme-reimu), with some inspiration and layout ideas from [Hao](https://github.com/chengzhongxue/halo-theme-hao).
 
-[My blog](https://artithm.com/) · [Example configuration](exampleSite/hugo.toml) · [Contact guide](docs/contact-links.en.md) · [Asset notices](NOTICE.en.md)
+[Live demo](https://emirage-niallchen.github.io/hugo-theme-artithm/) · [My blog](https://artithm.com/) · [Example configuration](exampleSite/hugo.toml) · [Contact guide](docs/contact-links.en.md) · [Asset notices](NOTICE.en.md)
 
 ![Artithm desktop preview](https://raw.githubusercontent.com/emirage-niallchen/hugo-theme-artithm/main/images/screenshot.png)
 
